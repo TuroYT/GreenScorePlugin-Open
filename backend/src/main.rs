@@ -37,7 +37,10 @@ async fn main() {
         .split(',')
         .map(str::trim)
         .filter(|o| !o.is_empty())
-        .map(|o| o.parse::<HeaderValue>().expect("CORS_ALLOWED_ORIGINS invalide"))
+        .map(|o| {
+            o.parse::<HeaderValue>()
+                .expect("CORS_ALLOWED_ORIGINS invalide")
+        })
         .collect();
 
     let cors = CorsLayer::new()
