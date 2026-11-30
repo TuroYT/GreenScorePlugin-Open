@@ -1,0 +1,64 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommitTypeAll(chore)",
+    ":dependencyDashboard"
+  ],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 8am on monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "labels": ["dépendances"],
+  "commitMessageTopic": "{{depName}}",
+  "enabledManagers": [
+    "cargo",
+    "npm",
+    "github-actions",
+    "dockerfile",
+    "docker-compose",
+    "nvm",
+    "pre-commit"
+  ],
+  "packageRules": [
+    {
+      "description": "Regroupe les mises à jour mineures et correctifs Cargo",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dépendances Rust (mineures et correctifs)"
+    },
+    {
+      "description": "Regroupe les mises à jour mineures et correctifs npm du site et des plugins",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dépendances npm (mineures et correctifs)"
+    },
+    {
+      "description": "Regroupe les actions GitHub (les SHA restent épinglés)",
+      "matchManagers": ["github-actions"],
+      "groupName": "actions GitHub"
+    },
+    {
+      "description": "Node : rester sur les versions LTS (numéros pairs)",
+      "matchDepNames": ["node"],
+      "matchManagers": ["nvm", "dockerfile"],
+      "allowedVersions": "/^(\\d*[02468])(\\.|$)/",
+      "groupName": "Node.js"
+    },
+    {
+      "description": "MySQL : rester sur 8.0 tant que la version AlwaysData n'est pas confirmée",
+      "matchDepNames": ["mysql"],
+      "allowedVersions": "<8.1"
+    },
+    {
+      "description": "Les mises à jour majeures sont proposées seules, sans regroupement",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "labels": ["sécurité"],
+    "schedule": ["at any time"]
+  }
+}
