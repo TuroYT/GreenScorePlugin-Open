@@ -6,6 +6,19 @@
 - **Firefox**
 ---
 
+## Environnement local (Docker Compose)
+
+```bash
+docker compose up --build
+```
+
+Lance MySQL 8.0 (port 3306), l'API Rust (http://localhost:3000) et le front SvelteKit (http://localhost:5173).
+Au premier démarrage, la base est initialisée avec `db/greenscoreweb_database.sql` puis le jeu de données fictif `db/seed.sql`.
+Compte de test : `alice@example.test` / `password123` (administrateur de l'organisation « Exemple SARL »).
+Pour repartir d'une base vierge : `docker compose down -v`.
+
+---
+
 ## Installation et mise en route
 
 ### 1. Cloner le projet
