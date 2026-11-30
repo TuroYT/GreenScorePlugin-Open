@@ -1,0 +1,48 @@
+# Installation : pre-commit install --install-hooks
+# (installe les hooks de commit et de push, voir default_install_hook_types)
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt --check
+        entry: cargo fmt --manifest-path backend/Cargo.toml --check
+        language: system
+        files: ^backend/.*\.rs$
+        pass_filenames: false
+      - id: eslint
+        name: eslint (frontend)
+        entry: npm --prefix frontend run lint
+        language: system
+        files: ^frontend/.*\.(js|ts|svelte)$
+        pass_filenames: false
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --manifest-path backend/Cargo.toml --all-targets --all-features -- -D warnings
+        language: system
+        files: ^backend/
+        pass_filenames: false
+        stages: [pre-push]
+      - id: svelte-check
+        name: svelte-check (frontend)
+        entry: npm --prefix frontend run check
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+        stages: [pre-push]
+      - id: vitest
+        name: vitest (frontend)
+        entry: npm --prefix frontend test
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+        stages: [pre-push]
