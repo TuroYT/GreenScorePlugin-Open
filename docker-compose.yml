@@ -2,7 +2,6 @@
 # Les valeurs ci-dessous sont des valeurs de développement uniquement.
 services:
   db:
-    # Hypothèse : AlwaysData héberge du MySQL 8.0 (la CI utilise aussi mysql:8.0).
     image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: root
@@ -11,8 +10,6 @@ services:
       - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
-      # Exécutés dans l'ordre alphabétique au premier démarrage (volume vide) :
-      # schéma + données de référence, puis jeu de données fictif.
       - ./db/greenscoreweb_database.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
     healthcheck:
@@ -40,7 +37,6 @@ services:
       ELECTRICITY_MAP_API_KEY: ""
       PORT: "5173"
       HOST: 0.0.0.0
-      # Requis par adapter-node pour accepter les formulaires (protection CSRF) en HTTP local.
       ORIGIN: http://localhost:5173
     ports:
       - "5173:5173"
