@@ -22,6 +22,8 @@ cd backend
 ```
 
 #### Ajouter les .env
+Copiez le modèle versionné : `cp .env.example .env` (puis placez-en une copie dans `frontend/` et `backend/`), et remplacez les valeurs factices. Le `.env` n'est jamais versionné.
+
 Pour que le projet fonctionne en local, il vous faut les identifiants de la base de données dans deux fichier .env
 
 - Front-end du site : [.env](BACKEND_URL=http://127.0.0.1:3000), que vous devrez mettre à la racine du dossier 'GreenScorePlugin-Rust-Svelte/frontend'

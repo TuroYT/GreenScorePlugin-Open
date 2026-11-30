@@ -31,14 +31,17 @@ async fn main() {
         .with_name("greenscoreweb_sessions")
         .with_expiry(Expiry::OnInactivity(Duration::days(30)));
 
+    // Liste d'origines séparées par des virgules (défaut : front local).
+    let allowed_origins: Vec<HeaderValue> = env::var("CORS_ALLOWED_ORIGINS")
+        .unwrap_or_else(|_| "http://localhost:5173,http://127.0.0.1:5173".to_string())
+        .split(',')
+        .map(str::trim)
+        .filter(|o| !o.is_empty())
+        .map(|o| o.parse::<HeaderValue>().expect("CORS_ALLOWED_ORIGINS invalide"))
+        .collect();
+
     let cors = CorsLayer::new()
-        .allow_origin([
-            "https://greenscore.alwaysdata.net"
-                .parse::<HeaderValue>()
-                .unwrap(),
-            "http://localhost:5173".parse::<HeaderValue>().unwrap(),
-            "http://127.0.0.1:5173".parse::<HeaderValue>().unwrap(),
-        ])
+        .allow_origin(allowed_origins)
         .allow_methods([
             Method::GET,
             Method::POST,
