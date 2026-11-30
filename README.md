@@ -95,3 +95,14 @@ Le plugin est maintenant actif !
 
 1. Rendez-vous sur [amazon.fr](https://www.amazon.fr) avec Firefox.
 2. Testez les fonctionnalités du plugin.
+
+## Hooks pre-commit
+
+Le dépôt utilise [pre-commit](https://pre-commit.com/). Pour l'activer une fois après le clone :
+
+```bash
+pip install pre-commit   # ou : sudo apt install pre-commit
+pre-commit install
+```
+
+Au commit, les hooks vérifient `cargo fmt`, ESLint sur le front, les conflits de merge, les gros fichiers et les clés privées. Au push, ils lancent aussi `cargo clippy`, `svelte-check` et `vitest`, comme la CI. Pour tout lancer à la main : `pre-commit run --all-files --hook-stage pre-push`. Les dépendances du front (`npm ci` dans `frontend/`) doivent être installées.
