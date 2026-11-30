@@ -12,10 +12,13 @@ INSERT INTO `service` (`id`, `nom`, `id_organisation`) VALUES
 (2, 'Marketing', 1),
 (3, 'Support', 2);
 
+-- Hash bcrypt de « password123 », réservé à l'environnement local de développement.
+SET @mot_de_passe_dev = '$2y$10$jLoQfi90VzRUpNrJxRkUrOycmH.OUYGeOho8GX9y2oI5Ax36D8dGO'; -- nosemgrep: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+
 INSERT INTO `user` (`id`, `service_id`, `email`, `password`, `first_name`, `last_name`, `total_carbon_footprint`) VALUES
-(1, 1, 'alice@example.test', '$2y$10$jLoQfi90VzRUpNrJxRkUrOycmH.OUYGeOho8GX9y2oI5Ax36D8dGO', 'Alice', 'Exemple', 12.5),
-(2, 2, 'bob@example.test',   '$2y$10$jLoQfi90VzRUpNrJxRkUrOycmH.OUYGeOho8GX9y2oI5Ax36D8dGO', 'Bob', 'Demo', 4.2),
-(3, 3, 'carol@example.test', '$2y$10$jLoQfi90VzRUpNrJxRkUrOycmH.OUYGeOho8GX9y2oI5Ax36D8dGO', 'Carol', 'Test', 0);
+(1, 1, 'alice@example.test', @mot_de_passe_dev, 'Alice', 'Exemple', 12.5),
+(2, 2, 'bob@example.test',   @mot_de_passe_dev, 'Bob', 'Demo', 4.2),
+(3, 3, 'carol@example.test', @mot_de_passe_dev, 'Carol', 'Test', 0);
 
 INSERT INTO `organisation_user` (`organisation_id`, `user_id`, `est_admin`) VALUES
 (1, 1, 1),
