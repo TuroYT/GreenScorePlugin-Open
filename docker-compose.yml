@@ -1,0 +1,47 @@
+# Environnement local GreenScore : base MySQL 8.0 + API Rust + front SvelteKit.
+# Les valeurs ci-dessous sont des valeurs de développement uniquement.
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: greenscoreweb_database
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/greenscoreweb_database.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: mysql://root:root@db:3306/greenscoreweb_database
+      BACKEND_URL: 0.0.0.0:3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:3000
+      ELECTRICITY_MAP_API_KEY: ""
+      PORT: "5173"
+      HOST: 0.0.0.0
+      ORIGIN: http://localhost:5173
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
