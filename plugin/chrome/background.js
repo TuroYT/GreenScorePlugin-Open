@@ -577,7 +577,9 @@ function calculateCarbonEmissions(tabData) {
   const bytesResources = tabData.totalResourceSize || 0;
   const requests = tabData.totalRequests || 0;
   const loadTimeMs = tabData.endTime - tabData.startTime || 0;
-  const carbonIntensity = tabData.carbonIntensity || 442;
+  // L'intensité vaut 0 tant qu'elle est inconnue et -1 si l'API a échoué.
+  const carbonIntensity =
+    tabData.carbonIntensity > 0 ? tabData.carbonIntensity : 442;
 
   const gbTransferred = bytesTransferred * CARBON_CONSTANTS.BYTES_TO_GB;
   const gbResources = bytesResources * CARBON_CONSTANTS.BYTES_TO_GB;

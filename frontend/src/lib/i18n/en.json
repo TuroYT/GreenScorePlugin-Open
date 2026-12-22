@@ -560,6 +560,7 @@
     "validation_code_required": "Organization code is required",
     "validation_code_invalid": "Invalid organization code",
     "validation_service_name_required": "Service name is required",
+    "invalid_carbon_footprint": "The carbon footprint sent is invalid",
     "service_not_in_organisation": "This service does not belong to the specified organization",
     "service_not_found": "Service not found",
     "user_not_in_organisation": "User is not part of the organization",

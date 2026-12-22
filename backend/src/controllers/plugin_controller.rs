@@ -1,6 +1,7 @@
+use crate::dto::save_monitored_website_request_dto::SaveMonitoredWebsiteRequest;
 use crate::dto::user_full::UserFull;
 use crate::error::AppError;
-use crate::models::monitored_website::MonitoredWebsite;
+use crate::middleware::auth::AuthenticatedUser;
 use crate::service::equivalent_service::EquivalentService;
 use crate::service::monitored_website_service::MonitoredWebsiteService;
 use axum::Json;
@@ -46,28 +47,16 @@ pub async fn get_equivalent(
 pub async fn save_monitored_website_data(
     session: Session,
     State(pool): State<MySqlPool>,
-    Json(monitored_website): Json<MonitoredWebsite>,
+    AuthenticatedUser(mut user_full): AuthenticatedUser,
+    Json(payload): Json<SaveMonitoredWebsiteRequest>,
 ) -> Result<Json<Value>, AppError> {
-    let new_total_footprint =
-        MonitoredWebsiteService::save_monitored_website_data(&pool, &monitored_website).await;
+    let monitored_website = payload.into_monitored_website(user_full.user.id);
 
-    let mut user_full: UserFull = session
-        .get("user_full")
-        .await
-        .map_err(|_| AppError::InternalServerError("Session error".to_string()))?
-        .ok_or(AppError::BadRequest(
-            "User not found in session".to_string(),
-        ))?;
+    let total = MonitoredWebsiteService::save_monitored_website_data(&pool, &monitored_website)
+        .await?
+        .unwrap_or(user_full.user.total_carbon_footprint + monitored_website.carbon_footprint);
 
-    let current = user_full.user.total_carbon_footprint;
-    let new_value = match new_total_footprint {
-        Ok(Some(val)) => val,
-        Ok(None) => current + monitored_website.carbon_footprint,
-        Err(e) => return Err(AppError::DatabaseError(e)),
-    };
-
-    user_full.user.total_carbon_footprint = new_value;
-    let total = user_full.user.total_carbon_footprint;
+    user_full.user.total_carbon_footprint = total;
 
     session
         .insert("user_full", user_full)

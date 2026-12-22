@@ -93,4 +93,26 @@ impl AuthService {
 
         Ok(user_full)
     }
+
+    /// Relit en base les organisations (avec le statut administrateur) et le service de
+    /// l'utilisateur. Retourne `None` si le compte n'existe plus.
+    pub async fn refresh_access(
+        pool: &MySqlPool,
+        mut user_full: UserFull,
+    ) -> Result<Option<UserFull>, sqlx::Error> {
+        let user_id = user_full.user.id;
+
+        let Some(service_id) = UserRepository::find_service_id_by_id(pool, user_id).await? else {
+            return Ok(None);
+        };
+
+        user_full.organisation = OrganisationRepository::find_all_by_user_id(pool, user_id).await?;
+        user_full.service = match service_id {
+            Some(id) => ServiceRepository::find_by_id(pool, id).await?,
+            None => None,
+        };
+        user_full.user.id_service = service_id;
+
+        Ok(Some(user_full))
+    }
 }

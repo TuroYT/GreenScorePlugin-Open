@@ -2,6 +2,7 @@ use crate::dto::consumption_data_point_dto::ConsumptionDataPoint;
 use crate::dto::lpc_dto::LastPageConsultedInfos;
 use crate::dto::lpc_dto::LastPageConsultedResponse;
 use crate::dto::top_polluting_site_dto::TopPollutingSite;
+use crate::error::AppError;
 use crate::green_score::calculate_green_score;
 use crate::models::monitored_website::MonitoredWebsite;
 use crate::repository::monitored_website_repository::MonitoredWebsiteRepository;
@@ -23,7 +24,16 @@ impl MonitoredWebsiteService {
     pub async fn save_monitored_website_data(
         pool: &MySqlPool,
         monitored_website: &MonitoredWebsite,
-    ) -> Result<Option<f64>, Error> {
+    ) -> Result<Option<f64>, AppError> {
+        // Les paramètres d'URL acceptent « NaN » et « inf », d'où le contrôle de finitude.
+        if !monitored_website.carbon_footprint.is_finite()
+            || monitored_website.carbon_footprint < 0.0
+        {
+            return Err(AppError::BadRequest(
+                "errors.invalid_carbon_footprint".to_string(),
+            ));
+        }
+
         MonitoredWebsiteRepository::save_monitored_website_data(pool, monitored_website).await?;
 
         UserRepository::update_total_carbon_footprint_by_id(
@@ -43,7 +53,7 @@ impl MonitoredWebsiteService {
         pool: &MySqlPool,
         user_id: Option<i64>,
         params: Option<LastPageConsultedInfos>,
-    ) -> Result<LastPageConsultedResponse, Error> {
+    ) -> Result<LastPageConsultedResponse, AppError> {
         if let (Some(u_id), Some(infos)) = (user_id, &params) {
             // Simple domain extraction
             let domain = infos

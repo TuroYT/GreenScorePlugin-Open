@@ -21,9 +21,7 @@ pub async fn lpc(
         .and_then(|user_full: Option<UserFull>| user_full.map(|u| u.user.id));
     let infos: Option<LastPageConsultedInfos> = params.into_infos();
 
-    let response = MonitoredWebsiteService::lpc(&pool, user_id, infos)
-        .await
-        .map_err(AppError::from)?;
+    let response = MonitoredWebsiteService::lpc(&pool, user_id, infos).await?;
 
     Ok(Json(response))
 }

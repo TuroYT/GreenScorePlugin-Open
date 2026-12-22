@@ -571,6 +571,7 @@
     "validation_code_required": "Le code de l'organisation est requis",
     "validation_code_invalid": "Le code de l'organisation est invalide",
     "validation_service_name_required": "Le nom du service est requis",
+    "invalid_carbon_footprint": "L'empreinte carbone envoyée est invalide",
     "service_not_in_organisation": "Ce service n'appartient pas à l'organisation spécifiée",
     "service_not_found": "Le service demandé est introuvable",
     "user_not_in_organisation": "L'utilisateur ne fait pas partie de l'organisation",
