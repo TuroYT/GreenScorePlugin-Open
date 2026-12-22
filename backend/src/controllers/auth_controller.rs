@@ -1,6 +1,7 @@
 use crate::dto::current_account_response::CurrentAccountResponse;
 use crate::dto::user_full::UserFull;
 use crate::error::AppError;
+use crate::middleware::auth::AuthenticatedUser;
 use crate::models::user::User;
 use crate::service::auth_service::AuthService;
 use crate::service::service_service::ServiceService;
@@ -44,6 +45,19 @@ pub struct GenericResponse {
     pub message: Option<String>,
 }
 
+/// Enregistre l'utilisateur dans une session dont l'identifiant vient d'être renouvelé, pour
+/// qu'un identifiant connu avant la connexion ne donne pas accès au compte (fixation de session).
+async fn open_session(session: &Session, user_full: UserFull) -> Result<(), AppError> {
+    session
+        .cycle_id()
+        .await
+        .map_err(|_| AppError::InternalServerError("errors.session_error".to_string()))?;
+    session
+        .insert("user_full", user_full)
+        .await
+        .map_err(|_| AppError::InternalServerError("errors.session_error".to_string()))
+}
+
 pub async fn login(
     session: Session,
     State(pool): State<MySqlPool>,
@@ -54,10 +68,7 @@ pub async fn login(
 
     let user_full = AuthService::login(&pool, email, password).await?;
 
-    session
-        .insert("user_full", user_full)
-        .await
-        .map_err(|_| AppError::InternalServerError("errors.session_error".to_string()))?;
+    open_session(&session, user_full).await?;
 
     Ok(Json(GenericResponse {
         success: true,
@@ -100,10 +111,7 @@ pub async fn inscription(
         service: None,
     };
 
-    session
-        .insert("user_full", user_full)
-        .await
-        .map_err(|_| AppError::InternalServerError("errors.session_error".to_string()))?;
+    open_session(&session, user_full).await?;
 
     Ok(Json(GenericResponse {
         success: true,
@@ -114,16 +122,11 @@ pub async fn inscription(
 pub async fn create_service(
     session: Session,
     State(pool): State<MySqlPool>,
+    AuthenticatedUser(mut user_full): AuthenticatedUser,
     Json(payload): Json<ServiceCreationRequest>,
 ) -> Result<Json<CurrentAccountResponse>, AppError> {
     let service_name = payload.service_name.trim();
     let organisation_id = payload.organisation_id;
-
-    let mut user_full = session
-        .get::<UserFull>("user_full")
-        .await
-        .map_err(|_| AppError::InternalServerError("errors.session_error".to_string()))?
-        .ok_or(AppError::AuthError("errors.auth.not_logged_in".to_string()))?;
 
     // Verify user belongs to organisation and is admin?
     // Usually only admin can create service.
@@ -162,31 +165,22 @@ pub async fn create_service(
 }
 
 pub async fn get_current_account(
-    session: Session,
     State(pool): State<MySqlPool>,
+    AuthenticatedUser(user_full): AuthenticatedUser,
 ) -> Result<Json<CurrentAccountResponse>, AppError> {
-    let user_full_opt: Option<UserFull> = session
-        .get("user_full")
-        .await
-        .map_err(|_| AppError::InternalServerError("errors.session_error".to_string()))?;
-
-    if let Some(user_full) = user_full_opt {
-        let mut services = None;
-        if let Some(org) = user_full.organisation.first()
-            && let Ok(s) = ServiceService::get_organisation_services(&pool, org.id).await
-        {
-            services = Some(s);
-        }
-
-        Ok(Json(CurrentAccountResponse {
-            success: true,
-            user_full: Some(user_full),
-            services,
-            message: None,
-        }))
-    } else {
-        Err(AppError::AuthError("errors.auth.not_logged_in".to_string()))
+    let mut services = None;
+    if let Some(org) = user_full.organisation.first()
+        && let Ok(s) = ServiceService::get_organisation_services(&pool, org.id).await
+    {
+        services = Some(s);
     }
+
+    Ok(Json(CurrentAccountResponse {
+        success: true,
+        user_full: Some(user_full),
+        services,
+        message: None,
+    }))
 }
 
 pub async fn logout(session: Session) -> Result<Json<GenericResponse>, AppError> {

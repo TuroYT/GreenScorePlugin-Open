@@ -100,6 +100,19 @@ impl UserRepository {
         Ok(result.map(|row| row.get("total_carbon_footprint")))
     }
 
+    /// `None` si l'utilisateur n'existe pas, `Some(None)` s'il n'a pas de service.
+    pub async fn find_service_id_by_id(
+        pool: &MySqlPool,
+        user_id: i64,
+    ) -> Result<Option<Option<i64>>, Error> {
+        let result = sqlx::query("SELECT service_id FROM user WHERE id = ?")
+            .bind(user_id)
+            .fetch_optional(pool)
+            .await?;
+
+        Ok(result.map(|row| row.get::<Option<i64>, _>("service_id")))
+    }
+
     pub async fn count_user_equivalent(pool: &MySqlPool, user_id: i64) -> Result<i64, Error> {
         let result = sqlx::query("SELECT COUNT(*) FROM user_equivalent WHERE user_id = ?")
             .bind(user_id)
@@ -191,6 +204,23 @@ impl UserRepository {
         user_id: i64,
         orga_id: i64,
     ) -> Result<(), Error> {
+        Self::clear_user_service_in_organisation(pool, user_id, orga_id).await?;
+
+        sqlx::query("DELETE FROM organisation_user WHERE user_id = ? AND organisation_id = ?")
+            .bind(user_id)
+            .bind(orga_id)
+            .execute(pool)
+            .await?;
+
+        Ok(())
+    }
+
+    /// Retire l'utilisateur de son service, seulement si ce service appartient à l'organisation.
+    pub async fn clear_user_service_in_organisation(
+        pool: &MySqlPool,
+        user_id: i64,
+        orga_id: i64,
+    ) -> Result<(), Error> {
         sqlx::query(
             "UPDATE user u
              JOIN service s ON u.service_id = s.id
@@ -201,13 +231,6 @@ impl UserRepository {
         .bind(orga_id)
         .execute(pool)
         .await?;
-
-        sqlx::query("DELETE FROM organisation_user WHERE user_id = ? AND organisation_id = ?")
-            .bind(user_id)
-            .bind(orga_id)
-            .execute(pool)
-            .await?;
-
         Ok(())
     }
 

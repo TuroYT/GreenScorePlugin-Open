@@ -4,6 +4,7 @@ pub mod equivalent_dto;
 pub mod lpc_dto;
 pub mod member_dto;
 pub mod mo_infos_dto;
+pub mod save_monitored_website_request_dto;
 pub mod top_polluting_site_dto;
 pub mod update_account_request_dto;
 pub mod update_organisation_request_dto;

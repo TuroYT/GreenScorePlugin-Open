@@ -121,7 +121,7 @@ impl ServiceService {
             return Err("errors.user_not_in_organisation".to_string());
         }
 
-        UserRepository::update_user_service(pool, user_id, None)
+        UserRepository::clear_user_service_in_organisation(pool, user_id, organisation_id)
             .await
             .map_err(|e| format!("db_error: {}", e))?;
 
