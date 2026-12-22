@@ -22,6 +22,11 @@ export interface Service {
     nom: string;
 }
 
+export interface Member extends Omit<User, 'id_service'> {
+    id_service: number | null;
+    service_name: string | null;
+}
+
 export interface UserFull {
     user: User;
     organisation: Organisation[];

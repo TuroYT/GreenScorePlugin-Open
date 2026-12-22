@@ -73,8 +73,8 @@
         "requests": "Nombre de requêtes effectuées",
         "loading_time": "Temps de chargement de la page"
       },
-      "calc_conclusion": "Ces valeurs sont ensuite multipliées par l'<span class=\"font-semibold\">intensité carbone</span> du pays où se trouve l'utilisateur du plugin, permettant d'obtenir l'empreinte carbone finale en grammes de CO<sub>2</sub> émis (gCO<sub>2</sub>e).",
-      "estimation": "<span class=\"font-semibold\">À noter :</span> Ce calcul fournit une <span class=\"font-semibold\">estimation </span>et non une mesure exacte. Toutes les données nécessaires pour un calcul précis de l'empreinte carbone ne sont pas disponibles. Néanmoins, ces résultats permettent de <span class=\"font-semibold\">comparer efficacement</span> la consommation énergétique entre différentes pages web et d'identifier les axes d'amélioration.",
+      "calc_conclusion": "Ces valeurs sont ensuite multipliées par l'**intensité carbone** du pays où se trouve l'utilisateur du plugin, permettant d'obtenir l'empreinte carbone finale en grammes de CO₂ émis (gCO₂e).",
+      "estimation": "**À noter :** Ce calcul fournit une **estimation** et non une mesure exacte. Toutes les données nécessaires pour un calcul précis de l'empreinte carbone ne sont pas disponibles. Néanmoins, ces résultats permettent de **comparer efficacement** la consommation énergétique entre différentes pages web et d'identifier les axes d'amélioration.",
       "scale": {
         "title": "L'échelle du GreenScore",
         "description": "Le GreenScore est attribué en fonction de l'empreinte carbone calculée, selon la grille suivante :",
@@ -133,7 +133,10 @@
       "req_number": "Au moins un chiffre",
       "req_special": "Au moins un caractère spécial (#?!@$%^&*-)",
       "passwords_mismatch": "Les mots de passe ne correspondent pas.",
-      "agree_terms": "En vous inscrivant sur GreenScoreWeb, vous acceptez nos <a href='/cgu' class='hover:underline'>conditions générales d'utilisation</a> et notre <a href='/confidentialite' class='hover:underline'>politique de confidentialité</a>.",
+      "agree_terms_prefix": "En vous inscrivant sur GreenScoreWeb, vous acceptez nos",
+      "agree_terms_link": "conditions générales d'utilisation",
+      "agree_terms_and": "et notre",
+      "agree_privacy_link": "politique de confidentialité",
       "accept_terms_error": "Merci d'accepter les CGU.",
       "success_register": "Informations mises à jour avec succès",
       "subtitle": "Prêts à agir ?",
@@ -293,7 +296,7 @@
       "s1": {
         "title": "1. Identité du Responsable du Traitement",
         "content": "Le responsable du traitement des données personnelles est :",
-        "li1": "<strong>GreenScore Web</strong>",
+        "li1": "GreenScore Web",
         "li2": "Adresse : 2 Allée du Parc Montaury, 64600 Anglet, France",
         "li3": "Email :"
       },

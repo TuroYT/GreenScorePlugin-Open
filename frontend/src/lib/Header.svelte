@@ -1,6 +1,7 @@
 <script lang="ts">
     import { page } from '$app/state';
     import { afterNavigate } from '$app/navigation';
+    import { resolve } from '$app/paths';
     import { t, locale } from 'svelte-i18n';
     import { slide, fade } from 'svelte/transition';
     import type { User} from "$lib/types/account.ts";
@@ -47,7 +48,7 @@
     <div class="flex items-center w-full justify-between px-8">
         <div class="flex items-center gap-3">
             <!-- Logo -->
-            <a class="cursor-pointer" href="/">
+            <a class="cursor-pointer" href={resolve('/')}>
                 <img width="55" src="{greenScoreLogo}" alt="Logo" />
             </a>
 
@@ -73,10 +74,10 @@
         <!-- Menu desktop -->
         <div class="hidden lg:flex gap-8 items-center">
             <ul class="flex font-outfit text-grey-950 items-center gap-8 text-lg font-medium">
-                <li><a href="/">{$t('header.home')}</a></li>
-                <li><a href="/mes-donnees">{$t('header.my_data')}</a></li>
-                <li><a href="/mon-organisation">{$t('header.my_organization')}</a></li>
-                <li><a href="/derniere-page-consultee">{$t('header.last_visited_page')}</a></li>
+                <li><a href={resolve('/')}>{$t('header.home')}</a></li>
+                <li><a href={resolve('/mes-donnees')}>{$t('header.my_data')}</a></li>
+                <li><a href={resolve('/mon-organisation')}>{$t('header.my_organization')}</a></li>
+                <li><a href={resolve('/derniere-page-consultee')}>{$t('header.last_visited_page')}</a></li>
 
                 {#if user}
                     <li class="relative">
@@ -94,14 +95,14 @@
                             <!-- Utilisation de l'action pour fermer le menu quand on clique à l'extérieur -->
                             <div use:clickOutside class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-20">
                                 {#if user}
-                                    <a href="/mon-compte" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">{$t('header.manage_account')}</a>
+                                    <a href={resolve('/mon-compte')} class="block px-4 py-2 text-gray-800 hover:bg-gray-100">{$t('header.manage_account')}</a>
                                 {/if}
-                                <a href="/logout" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">{$t('header.logout')}</a>
+                                <a href={resolve('/logout')} class="block px-4 py-2 text-gray-800 hover:bg-gray-100">{$t('header.logout')}</a>
                             </div>
                         {/if}
                     </li>
                 {:else}
-                    <li><a href="/login">{$t('header.login')}</a></li>
+                    <li><a href={resolve('/login')}>{$t('header.login')}</a></li>
                 {/if}
             </ul>
         </div>
@@ -125,16 +126,16 @@
         <!-- Ajouter l'action pour fermer le menu mobile quand on clique à l'extérieur -->
         <div transition:slide={{ duration: 300 }} use:clickOutside class="absolute top-24 left-0 w-full bg-white py-5 z-50 lg:hidden shadow-xl">
             <ul class="flex flex-col font-outfit font-medium text-grey-950 items-center gap-4 text-lg">
-                <li><a href="/">{$t('header.home')}</a></li>
-                <li><a href="/mes-donnees">{$t('header.my_data')}</a></li>
-                <li><a href="/mon-organisation">{$t('header.my_organization')}</a></li>
-                <li><a href="/derniere-page">{$t('header.last_visited_page')}</a></li>
+                <li><a href={resolve('/')}>{$t('header.home')}</a></li>
+                <li><a href={resolve('/mes-donnees')}>{$t('header.my_data')}</a></li>
+                <li><a href={resolve('/mon-organisation')}>{$t('header.my_organization')}</a></li>
+                <li><a href={resolve('/derniere-page-consultee')}>{$t('header.last_visited_page')}</a></li>
 
                 {#if user}
-                    <li><a href="/mon-compte">{$t('header.manage_account')}</a></li>
-                    <li><a href="/logout">{$t('header.logout')}</a></li>
+                    <li><a href={resolve('/mon-compte')}>{$t('header.manage_account')}</a></li>
+                    <li><a href={resolve('/logout')}>{$t('header.logout')}</a></li>
                 {:else}
-                    <li><a href="/login">{$t('header.login')}</a></li>
+                    <li><a href={resolve('/login')}>{$t('header.login')}</a></li>
                 {/if}
             </ul>
         </div>

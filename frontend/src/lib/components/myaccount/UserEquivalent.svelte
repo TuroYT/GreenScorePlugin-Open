@@ -18,8 +18,6 @@
     let loading = $state(false);
     let message = $derived(form?.actionType === 'modification_equivalents' ? form.message : null);
     let isSuccess = $derived(form?.actionType === 'modification_equivalents' ? form?.success : false);
-
-    $inspect(accountEquivalents);
 </script>
 
 <div class="flex flex-col gap-4 font-outfit">
@@ -37,7 +35,7 @@
           class="flex flex-col gap-4">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {#each accountEquivalents as accountEquivalent}
+            {#each accountEquivalents as accountEquivalent (accountEquivalent.id)}
                 <div class="relative flex items-center space-x-3 rounded-lg border border-gray-300 bg-white px-6 py-5 shadow-sm hover:border-gray-400 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gs-green-950 has-[:checked]:border-gs-green-950 has-[:checked]:ring-1 has-[:checked]:ring-gs-green-950 has-[:checked]:bg-green-50">
                     <div class="flex-shrink-0">
                         <img class="h-10 w-10 object-cover" src="/images/equivalents/{accountEquivalent.icon_thumbnail}" alt="{accountEquivalent.name}">

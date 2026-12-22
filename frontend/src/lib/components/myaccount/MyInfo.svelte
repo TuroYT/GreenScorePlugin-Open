@@ -1,6 +1,7 @@
 <script lang="ts">
     import { page } from '$app/state';
     import { enhance } from '$app/forms';
+    import type { SubmitFunction } from '@sveltejs/kit';
     import { t } from 'svelte-i18n';
     import type {User} from '$lib/types/account.ts';
 
@@ -15,12 +16,11 @@
     let successMessage = $state('');
     let errorMessage = $state('');
 
-    let user = $state({ ...page.data.userFull.user } as User);
-
-    $effect(() => {
-        user = { ...page.data.userFull.user };
-    });
-
+    let user = $derived(page.data.userFull.user as User);
+    // Modifiables dans le formulaire, remis à jour quand le compte est rechargé.
+    let prenom = $derived(user.prenom);
+    let nom = $derived(user.nom);
+    let email = $derived(user.email);
 
     const passwordRegex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
 
@@ -29,7 +29,7 @@
 
     let showPasswordError = $derived(submitted && !passwordValid);
 
-    const handleSubmit = ({ cancel }: { cancel: () => void }) => {
+    const handleSubmit: SubmitFunction = ({ cancel }) => {
         if (!passwordValid) {
             submittedPassword = password;
             submittedPasswordConfirm = passwordConfirm;
@@ -42,7 +42,7 @@
         successMessage = '';
         errorMessage = '';
 
-        return async ({ result, update }: { result: any, update: any }) => {
+        return async ({ result, update }) => {
             await update();
             loading = false;
 
@@ -65,7 +65,7 @@
         };
     };
 
-    const noAutofill = { autocomplete: 'nop' } as any;
+    const noAutofill: Record<string, string> = { autocomplete: 'nop' };
 
     function handlePasswordInput() {
         if (submitted && (password !== submittedPassword || passwordConfirm !== submittedPasswordConfirm)) {
@@ -121,7 +121,7 @@
                     id="firstName"
                     name="prenom"
                     type="text"
-                    bind:value={user.prenom}
+                    bind:value={prenom}
                     class="px-4 py-2 border border-grey-200 rounded-lg w-full focus:outline-none"
                     placeholder={$t ('account.info.first_name_label')}
                     {...noAutofill}
@@ -136,7 +136,7 @@
                     id="lastName"
                     name="nom"
                     type="text"
-                    bind:value={user.nom}
+                    bind:value={nom}
                     class="px-4 py-2 border border-grey-200 rounded-lg w-full focus:outline-none"
                     placeholder={$t ('account.info.last_name_label')}
                     {...noAutofill}
@@ -151,7 +151,7 @@
                     id="email"
                     name="email"
                     type="email"
-                    bind:value={user.email}
+                    bind:value={email}
                     class="px-4 py-2 border border-grey-200 rounded-lg w-full focus:outline-none"
                     placeholder={$t ('account.info.email_label')}
                     {...noAutofill}

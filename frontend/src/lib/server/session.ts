@@ -84,7 +84,7 @@ export async function setSessionCookie(cookies: Cookies, source: Response | stri
 
 
         try {
-            const cloned = (typeof (source as any).clone === 'function') ? (source as any).clone() : source;
+            const cloned = source.clone();
             const maybeJson = await cloned.json().catch(() => null);
             const sessionValueFromJson = maybeJson?.token ?? maybeJson?.session ?? maybeJson?.sessionValue ?? null;
             if (typeof sessionValueFromJson === 'string') {

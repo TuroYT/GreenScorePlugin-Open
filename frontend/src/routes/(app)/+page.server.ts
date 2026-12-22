@@ -10,12 +10,8 @@ export const load: PageServerLoad = async ({ fetch }) => {
 
         const data = await response.json();
 
-        const adviceWithDevFlag = data.advice.map((item: any) => ({
-            ...item,
-        }));
-
         return {
-            advice: adviceWithDevFlag,
+            advice: data.advice,
             error: undefined
         };
     } catch (error) {

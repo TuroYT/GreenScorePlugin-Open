@@ -2,6 +2,7 @@
     import validator from 'validator';
     import { enhance } from '$app/forms';
     import { t } from 'svelte-i18n';
+    import { resolve } from '$app/paths';
 
     let firstname = '', lastname = '', email = '', password = '', confirmPassword = '';
     let agreeTerms = false, loading = false, submitted = false;
@@ -92,9 +93,14 @@
     <div class="flex flex-col gap-2 text-grey-700 font-semibold text-sm font-outfit">
         <div class="flex gap-2 items-start">
             <input bind:checked={agreeTerms} id="agreeTerms" type="checkbox" name="agreeTerms" class="mt-1 accent-gs-green-950 cursor-pointer">
-            <label for="agreeTerms">{@html $t('auth.register.agree_terms')}</label>
+            <label for="agreeTerms">
+                {$t('auth.register.agree_terms_prefix')}
+                <a href={resolve('/cgu')} class="hover:underline">{$t('auth.register.agree_terms_link')}</a>
+                {$t('auth.register.agree_terms_and')}
+                <a href={resolve('/confidentialite')} class="hover:underline">{$t('auth.register.agree_privacy_link')}</a>.
+            </label>
         </div>
-        {#if submitted && errors.agreeTerms} <span class="text-red-500 text-sm">{@html $t('auth.register.accept_terms_error')}</span> {/if}
+        {#if submitted && errors.agreeTerms} <span class="text-red-500 text-sm">{$t('auth.register.accept_terms_error')}</span> {/if}
     </div>
 
     <!-- Bouton -->

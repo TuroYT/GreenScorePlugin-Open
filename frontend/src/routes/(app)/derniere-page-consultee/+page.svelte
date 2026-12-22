@@ -8,29 +8,29 @@
     import Advice from '$lib/components/widgets/Advice.svelte';
     import { t } from 'svelte-i18n';
 
-    export let noDatas : boolean = false;
-    export let letterGreenScore: string = 'A';
-    export let link: string | null = null;
-    export let country: string = 'France';
-    export let carbonFootprint: number = 0;
-    export let totalConsuUnit: string = 'gCO2eq';
-    export let pageSize: number = 0;
-    export let pageSizeUnit: string = 'Ko';
-    export let loadingTime: number = 0;
-    export let queriesQuantity: number = 0;
-    export let flagUrl: string = 'https://flagcdn.com/fr.svg';
-    export let adviceUser: string = "Baissez la luminosité de vos écrans.";
-    export let adviceDev: string = "Optimisez vos requêtes SQL.";
-    export let carbonIntensity: number = 0;
-    export let envNomination: string = 'nominations.page.A';
-    export let equivalent1: { name: string; value: number; icon: string } = { name: '', value: 0, icon: '' };
-    export let equivalent2: { name: string; value: number; icon: string } = { name: '', value: 0, icon: '' };
+    let letterGreenScore: string = 'A';
+    let link: string | null = null;
+    let country: string = 'France';
+    let carbonFootprint: number = 0;
+    const totalConsuUnit = 'gCO2eq';
+    let pageSize: number = 0;
+    const pageSizeUnit = 'Ko';
+    let loadingTime: number = 0;
+    let queriesQuantity: number = 0;
+    let flagUrl: string = 'https://flagcdn.com/fr.svg';
+    let adviceUser: string = "Baissez la luminosité de vos écrans.";
+    let adviceDev: string = "Optimisez vos requêtes SQL.";
+    let carbonIntensity: number = 0;
+    let envNomination: string = 'nominations.page.A';
+    let equivalent1: { name: string; value: number; icon: string } = { name: '', value: 0, icon: '' };
+    let equivalent2: { name: string; value: number; icon: string } = { name: '', value: 0, icon: '' };
 
     import type { PageData } from './$types';
     export let data: PageData;
 
+    $: noDatas = !data.pageData;
+
     $: if (data.pageData) {
-        letterGreenScore = data.pageData.letterGreenScore || 'A';
         link = data.pageData.link;
         country = data.pageData.country || 'France';
         carbonFootprint = data.pageData.carbonFootprint || 0;

@@ -1,5 +1,6 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
+    import { resolve } from '$app/paths';
     import LeftMenu from '$lib/components/myaccount/LeftMenu.svelte';
     import MyInfo from '$lib/components/myaccount/MyInfo.svelte';
     import GererOrganisation from '$lib/components/myaccount/GererOrganisation.svelte';
@@ -10,7 +11,7 @@
     import {page} from "$app/state";
     import { t } from 'svelte-i18n';
     import UserEquivalent from "$lib/components/myaccount/UserEquivalent.svelte";
-    import type {User, UserFull} from "$lib/types/account.ts";
+    import type {Service, User, UserFull} from "$lib/types/account.ts";
     import MyInfoOrganisation from "$lib/components/myaccount/MyInfoOrganisation.svelte";
     import DeleteOrganisationModal from '$lib/components/myaccount/DeleteOrganisationModal.svelte';
     import { enhance } from '$app/forms';
@@ -20,7 +21,7 @@
 
     let userFull = $derived((page.form?.updatedUser as UserFull | undefined) ?? (page.data.userFull as UserFull));
     let user = $derived(userFull.user as User);
-    let services = $derived((page.form?.updatedServices as any[]) ?? (page.data.services as any[]));
+    let services = $derived((page.form?.updatedServices as Service[]) ?? (page.data.services as Service[]));
 
     let orgIdParam = $derived(page.url.searchParams.get('orgId'));
     let actionParam = $derived(page.url.searchParams.get('action'));
@@ -39,17 +40,12 @@
 
     let showDeleteModal = $state(false);
 
-    $inspect(userFull);
-    $inspect(activePage);
-
     function handleOrgChange(event: Event) {
         const select = event.target as HTMLSelectElement;
         const val = select.value;
-        if (val === 'new') {
-            goto(`?tab=organisation&action=new`);
-        } else {
-             goto(`?tab=organisation&orgId=${val}`);
-        }
+        const target = val === 'new' ? 'action=new' : `orgId=${val}`;
+        // eslint-disable-next-line svelte/no-navigation-without-resolve -- la règle ne reconnaît pas resolve() suivi de paramètres
+        goto(`${resolve('/mon-compte')}?tab=organisation&${target}`);
     }
 </script>
 
@@ -83,7 +79,7 @@
                                 class="px-3 py-2 border border-grey-200 rounded-lg text-grey-700 bg-white focus:outline-none focus:ring-1 focus:ring-gs-green-950 cursor-pointer text-sm font-medium w-full sm:w-auto"
                                 onchange={handleOrgChange}
                             >
-                                {#each userFull.organisation as org}
+                                {#each userFull.organisation as org (org.id)}
                                     <option value={org.id} selected={!isCreatingOrg && selectedOrgId === org.id}>
                                         {org.nom} {org.est_admin ? '(Admin)' : ''}
                                     </option>
@@ -165,8 +161,7 @@
         organisation={selectedOrganisation}
         onClose={() => showDeleteModal = false}
         onConfirm={() => {
-            // @ts-ignore
-            document.getElementById('deleteOrgForm')?.requestSubmit();
+            document.querySelector<HTMLFormElement>('#deleteOrgForm')?.requestSubmit();
         }}
 />
 
