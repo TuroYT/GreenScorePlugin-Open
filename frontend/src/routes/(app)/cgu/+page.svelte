@@ -1,5 +1,6 @@
 <script lang="ts">
     import { t } from 'svelte-i18n';
+    import { resolve } from '$app/paths';
 </script>
 
 <svelte:head>
@@ -115,7 +116,7 @@
                 {$t('legal.cgu.s8.title')}
             </h2>
             <p class="text-lg mb-4">
-                {$t('legal.cgu.s8.content')} <a href="/confidentialite" class="text-blue-600 hover:text-blue-800"
+                {$t('legal.cgu.s8.content')} <a href={resolve('/confidentialite')} class="text-blue-600 hover:text-blue-800"
             >{$t('legal.cgu.s8.link')}</a
             >{$t('legal.cgu.s8.content_end')}
             </p>

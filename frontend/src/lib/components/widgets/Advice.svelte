@@ -2,6 +2,7 @@
     export let advice: string | null = null;
     export let type: 'dev' | 'nav' | null = null;
     import { t } from 'svelte-i18n';
+    import { resolve } from '$app/paths';
 </script>
 
 <div class="h-full {type === 'dev' ? 'bg-[#92BFFF]' : 'bg-[#94E9B8]'} p-6 rounded-lg shadow-md col-span-1 lg:col-span-3 flex flex-col justify-between order-8 lg:order-8 font-outfit">
@@ -18,7 +19,7 @@
             {$t(advice)}
         </p>
         <div class="flex w-full justify-end">
-            <a class="{type === 'dev' ? 'bg-[#455a79]' : 'bg-[#4b7d60]'} text-white px-4 py-2 mt-4 rounded-lg hover:cursor-pointer hover:scale-105 transition-all ease-in-out duration-300" href="/#advice">{$t('dashboard.widgets.advice.more_info')}</a>
+            <a class="{type === 'dev' ? 'bg-[#455a79]' : 'bg-[#4b7d60]'} text-white px-4 py-2 mt-4 rounded-lg hover:cursor-pointer hover:scale-105 transition-all ease-in-out duration-300" href="{resolve('/')}#advice">{$t('dashboard.widgets.advice.more_info')}</a>
         </div>
     {:else}
         <p class="text-center text-gray-500 flex items-center justify-center h-full">{$t('dashboard.widgets.advice.no_data')}</p>

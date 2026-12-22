@@ -1,5 +1,6 @@
 <script lang="ts">
     import { enhance } from '$app/forms';
+    import type { SubmitFunction } from '@sveltejs/kit';
     import CodeClipboard from "$lib/components/CodeClipboard.svelte";
     import { t } from 'svelte-i18n';
     import InscriptionOrganisationForm from "$lib/components/auth/InscriptionOrganisationForm.svelte";
@@ -20,8 +21,8 @@
 
     let { organisation } = $props();
 
-    const handleLeaveOrga = () => {
-        return async ({ result, update }: { result: any, update: any }) => {
+    const handleLeaveOrga: SubmitFunction = () => {
+        return async ({ result, update }) => {
             if (result.type === 'success' || result.type === 'failure') {
                 const data = result.data as ActionData;
                 if (data) {
@@ -40,9 +41,9 @@
         };
     };
 
-    const handleChangeOrga = () => {
+    const handleChangeOrga: SubmitFunction = () => {
         submitted = true;
-        return async ({ result, update }: { result: any, update: any }) => {
+        return async ({ result, update }) => {
             if (result.type === 'success' || result.type === 'failure') {
                 const data = result.data as ActionData;
                 if (data) {
@@ -63,12 +64,12 @@
         };
     };
 
-    const handleJoinOrga = () => {
+    const handleJoinOrga: SubmitFunction = () => {
         submitted = true;
         errorMessage = '';
         successMessage = '';
 
-        return async ({ result, update }: { result: any, update: any }) => {
+        return async ({ result, update }) => {
             if (result.type === 'success' || result.type === 'failure') {
                 const data = result.data as ActionData;
                 if (data) {

@@ -22,6 +22,8 @@
     // import registerImage1 from '$lib/images/register-image1.png';
     import { onMount, tick } from "svelte";
     import { t } from 'svelte-i18n';
+    import { resolve } from '$app/paths';
+    import BoldText from '$lib/components/BoldText.svelte';
 
 
     interface AdviceItem {
@@ -233,7 +235,7 @@
                 </p>
                 {#if !isLoggedIn}
                     <div class="hidden lg:block">
-                        <a href="/inscription" class="inline-flex items-center bg-white text-gs-green-950 font-outfit font-regular py-3 px-5 rounded-full mx-auto shadow-md shadow-black">
+                        <a href={resolve('/inscription')} class="inline-flex items-center bg-white text-gs-green-950 font-outfit font-regular py-3 px-5 rounded-full mx-auto shadow-md shadow-black">
                             <span class="mr-4">{$t('home.video.register')}</span>
                             <span class="bg-gray-200 px-3 py-1.5 rounded-full flex items-center justify-center">
                 <i class="fa-solid fa-arrow-right"></i>
@@ -337,7 +339,7 @@
                 {#if filteredAdvice.length > 0}
                     <div class="swiper advice-swiper w-full !pt-6 !pb-14 !px-4 -mx-4">
                         <div class="swiper-wrapper">
-                            {#each filteredAdvice as item}
+                            {#each filteredAdvice as item (item)}
                                 <div class="swiper-slide !h-auto">
                                     <div class="bg-white h-full w-full rounded-xl shadow-md p-6 flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-4 transition-transform hover:scale-[1.02]">
                                         <div class="bg-[#F5F7FF] p-3 rounded-lg w-20 h-20 flex-shrink-0 flex items-center justify-center">
@@ -411,12 +413,12 @@
                 </div>
 
                 <p class="mt-6 text-gray-700">
-                    {@html $t('home.greenscore.calc_conclusion')}
+                    <BoldText text={$t('home.greenscore.calc_conclusion')} />
                 </p>
 
                 <div class="mt-4 bg-green-50 border-l-4 border-[#72A52D] p-4 rounded">
                     <p class="text-gray-700">
-                        {@html $t ('home.greenscore.estimation')}
+                        <BoldText text={$t('home.greenscore.estimation')} />
                     </p>
                 </div>
             </div>

@@ -4,7 +4,7 @@
     import { enhance } from '$app/forms';
     import type { SubmitFunction } from '@sveltejs/kit';
     import { t } from 'svelte-i18n';
-    import type {User} from "$lib/types/account.ts";
+    import type {Member, User} from "$lib/types/account.ts";
 
     let showDeleteModal = $state(false);
     let deletingMemberId: number | null = $state(null);
@@ -15,13 +15,9 @@
 
     let { organisation } = $props();
     let user = $derived(page.data.userFull.user as User);
-    let members = $state(page.data.members || []);
+    let members: Member[] = $derived(page.data.members || []);
     let deleteErrorMessage: string | null = $state(null);
     let unassignErrorMessage: string | null = $state(null);
-
-    $effect(() => {
-        members = page.data.members || [];
-    });
 
     let query = $state('');
     let limit = $state(6);
@@ -32,11 +28,10 @@
         deleteErrorMessage = null;
         return async ({ result }) => {
             if (result.type === 'success') {
-                members = members.filter((m: any) => m.id !== deletingMemberId);
+                members = members.filter(m => m.id !== deletingMemberId);
                 showDeleteModal = false;
                 deletingMemberId = null;
             } else if (result.type === 'failure') {
-                // @ts-ignore
                 deleteErrorMessage = result.data?.message ? $t(result.data.message) : $t('errors.unknown_error');
             } else {
                  deleteErrorMessage = $t('errors.unknown_error');
@@ -48,15 +43,14 @@
         unassignErrorMessage = null;
         return async ({ result }) => {
             if (result.type === 'success') {
-                members = members.map((m: any) =>
+                members = members.map(m =>
                     m.id === unassignMemberId
-                        ? { ...m, service_id: null, service_name: null }
+                        ? { ...m, id_service: null, service_name: null }
                         : m
                 );
                 showUnassignModal = false;
                 unassignMemberId = null;
             } else if (result.type === 'failure') {
-                // @ts-ignore
                 unassignErrorMessage = result.data?.message ? $t(result.data.message) : $t('errors.unknown_error');
             } else {
                  unassignErrorMessage = $t('errors.unknown_error');
@@ -65,11 +59,9 @@
     };
 
     let filteredMembers = $derived(
-        Array.isArray(members)
-            ? members.filter(m =>
-                `${m.nom} ${m.prenom} ${m.email}`.toLowerCase().includes(query.trim().toLowerCase())
-            )
-            : []
+        members.filter(m =>
+            `${m.nom} ${m.prenom} ${m.email}`.toLowerCase().includes(query.trim().toLowerCase())
+        )
     );
 
     let visibleMembers = $derived(filteredMembers.slice(0, limit));

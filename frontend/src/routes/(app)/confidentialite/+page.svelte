@@ -14,7 +14,7 @@
             <h2 class="text-3xl font-semibold text-gray-800 mb-4">{$t('legal.privacy_policy.s1.title')}</h2>
             <p class="mb-2">{$t('legal.privacy_policy.s1.content')}</p>
             <ul class="list-disc pl-6 space-y-2 text-lg">
-                <li>{@html $t('legal.privacy_policy.s1.li1')}</li>
+                <li><strong>{$t('legal.privacy_policy.s1.li1')}</strong></li>
                 <li>{$t('legal.privacy_policy.s1.li2')}</li>
                 <li>{$t('legal.privacy_policy.s1.li3')} <a href="mailto:greenscoreweb@gmail.com" class="text-blue-600 hover:text-blue-800">greenscoreweb@gmail.com</a></li>
             </ul>

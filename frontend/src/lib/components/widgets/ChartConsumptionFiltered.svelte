@@ -29,7 +29,7 @@
         return label;
     }
 
-    function updateChart(_?: any) {
+    function updateChart(_translate?: unknown) {
         const ctx = canvas?.getContext('2d');
         if (!ctx) return;
 
@@ -110,7 +110,7 @@
                 bind:value={selectedPeriod}
                 class="px-3 py-1 border border-gray-300 rounded-lg bg-white text-xs focus:outline-none focus:ring-2 focus:ring-purple-500"
         >
-            {#each periods as period}
+            {#each periods as period (period.value)}
                 <option value={period.value}>{period.label}</option>
             {/each}
         </select>

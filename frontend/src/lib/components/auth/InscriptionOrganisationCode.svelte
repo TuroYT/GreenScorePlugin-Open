@@ -1,6 +1,7 @@
 <script lang="ts">
     import CodeClipboard from "$lib/components/CodeClipboard.svelte";
     import { t } from 'svelte-i18n';
+    import { resolve } from '$app/paths';
 
     export let code: string;
 
@@ -13,5 +14,5 @@
     </div>
     <CodeClipboard code={code} />
 
-    <a href="/mon-compte?tab=organisation" class="w-full h-fit rounded-lg bg-gs-green-950 px-1 py-2 font-semibold font-outfit text-center text-white">{$t('account.organization.finish_button')}</a>
+    <a href="{resolve('/mon-compte')}?tab=organisation" class="w-full h-fit rounded-lg bg-gs-green-950 px-1 py-2 font-semibold font-outfit text-center text-white">{$t('account.organization.finish_button')}</a>
 </div>

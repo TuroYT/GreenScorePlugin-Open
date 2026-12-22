@@ -3,15 +3,24 @@
     import { enhance } from '$app/forms';
     import type { SubmitFunction } from '@sveltejs/kit';
 
-    let { services = [], organisationId, members = [], currentUserId } = $props();
+    import type { Member, Service } from '$lib/types/account.ts';
+
+    interface Props {
+        services?: Service[];
+        organisationId: number;
+        members?: Member[];
+        currentUserId: number;
+    }
+
+    let { services = [], organisationId, members = [], currentUserId }: Props = $props();
     let scrollContainer: HTMLDivElement | undefined = $state();
 
     let showDeleteModal = $state(false);
-    let serviceToDelete: any = $state(null);
+    let serviceToDelete: Service | null = $state(null);
     let deleteErrorMessage = $state('');
 
     let showAssignModal = $state(false);
-    let serviceToAssign: any = $state(null);
+    let serviceToAssign: Service | null = $state(null);
     let assignErrorMessage = $state('');
     let assignSuccessMessage = $state('');
 
@@ -22,7 +31,6 @@
                 serviceToDelete = null;
                 await update();
             } else if (result.type === 'failure') {
-                 // @ts-ignore
                 deleteErrorMessage = $t(result.data?.message || 'errors.unknown_error');
             } else {
                  await update();
@@ -40,7 +48,6 @@
                 setTimeout(() => assignSuccessMessage = '', 4000);
                 await update();
             } else if (result.type === 'failure') {
-                // @ts-ignore
                 assignErrorMessage = $t(result.data?.message || 'errors.unknown_error');
             } else {
                 await update();
@@ -49,11 +56,11 @@
     };
 
     let availableMembers = $derived(
-        members.filter((m: any) =>
-            (!serviceToAssign || m.service_id !== serviceToAssign?.id) &&
+        members.filter(m =>
+            (!serviceToAssign || m.id_service !== serviceToAssign?.id) &&
             m.id !== currentUserId
         )
-            .sort((a: any, b: any) => a.nom.localeCompare(b.nom))
+            .sort((a, b) => a.nom.localeCompare(b.nom))
     );
 
     function stopPropagation(e: Event) {
@@ -194,10 +201,10 @@
                             class="cursor-pointer appearance-none bg-none w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-gs-green-950 focus:border-gs-green-950 sm:text-sm rounded-lg border bg-white hover:border-gray-400 transition-colors"
                         >
                             <option value="" disabled selected>{$t('account.service.assign_modal.select_placeholder') || "Choisir un membre..."}</option>
-                            {#each availableMembers as member}
+                            {#each availableMembers as member (member.id)}
                                 <option value={member.id}>
                                     {member.prenom} {member.nom}
-                                    {member.service_id ? ($t('account.service.assign_modal.move_suffix') || '(Déplacer)') : ''}
+                                    {member.id_service ? ($t('account.service.assign_modal.move_suffix') || '(Déplacer)') : ''}
                                 </option>
                             {/each}
                         </select>

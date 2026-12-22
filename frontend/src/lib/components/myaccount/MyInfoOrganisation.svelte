@@ -9,13 +9,9 @@
     let message = $derived(form?.actionType === 'update_orga' ? form.message : null);
     let isSuccess = $derived(form?.actionType === 'update_orga' && form?.success);
 
-    let siret = $state('');
+    let siret = $derived(organisation?.siret ?? '');
     let submitted = $state(false);
 
-
-    $effect(() => {
-        siret = organisation?.siret ?? '';
-    });
 
     function formatSiret(value: string) {
         const raw = value.replace(/\D/g, '').substring(0, 14);

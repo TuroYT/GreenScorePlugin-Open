@@ -6,7 +6,8 @@ export const fallback: RequestHandler = async ({ params, request }) => {
     const route = params.path;
     const backendUrl = `${BACKEND_URL}/plugin/${route}`;
 
-    const options: RequestInit = {
+    // `duplex` est nécessaire à partir de Node 18 mais manque dans RequestInit.
+    const options: RequestInit & { duplex?: 'half' } = {
         method: request.method,
         headers: new Headers(request.headers),
     };
@@ -14,7 +15,6 @@ export const fallback: RequestHandler = async ({ params, request }) => {
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {
         options.body = await request.arrayBuffer();
-        // @ts-ignore - duplex est nécessaire pour node 18+ mais pas encore dans tous les types
         options.duplex = 'half';
     }
 

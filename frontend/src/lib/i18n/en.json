@@ -73,8 +73,8 @@
         "requests": "Number of requests made",
         "loading_time": "Page loading time"
       },
-      "calc_conclusion": "These values are then multiplied by the <span class=\"font-semibold\">carbon intensity</span> of the country where the plugin user is located, resulting in the final carbon footprint in grams of CO<sub>2</sub> emitted (gCO<sub>2</sub>e).",
-      "estimation": "<span class=\"font-semibold\">Please note:</span> This calculation provides an <span class=\"font-semibold\">estimate </span>and not an exact measurement. Not all the data required for an accurate carbon footprint calculation is available. Nevertheless, these results enable<span class=\"font-semibold\">comparer efficacement</span> of energy consumption between different web pages and identification of areas for improvement.",
+      "calc_conclusion": "These values are then multiplied by the **carbon intensity** of the country where the plugin user is located, resulting in the final carbon footprint in grams of CO₂ emitted (gCO₂e).",
+      "estimation": "**Please note:** This calculation provides an **estimate** and not an exact measurement. Not all the data required for an accurate carbon footprint calculation is available. Nevertheless, these results enable an **effective comparison** of energy consumption between different web pages and identification of areas for improvement.",
       "scale": {
         "title": "GreenScore Scale",
         "description": "GreenScore is awarded based on the calculated carbon footprint, according to the following grid:",
@@ -133,7 +133,10 @@
       "req_number": "At least one number",
       "req_special": "At least one special character (#?!@$%^&*-)",
       "passwords_mismatch": "Passwords do not match.",
-      "agree_terms": "By registering on GreenScoreWeb, you accept our <a href='/cgu' class='hover:underline'>terms of use</a> and our <a href='/confidentialite' class='hover:underline'>privacy policy</a>.",
+      "agree_terms_prefix": "By registering on GreenScoreWeb, you accept our",
+      "agree_terms_link": "terms of use",
+      "agree_terms_and": "and our",
+      "agree_privacy_link": "privacy policy",
       "accept_terms_error": "Please accept the Terms of Use.",
       "success_register": "Information updated successfully",
       "subtitle": "Ready to act?",
@@ -295,7 +298,7 @@
       "s1": {
         "title": "1. Identity of the Data Controller",
         "content": "The data controller for personal data is:",
-        "li1": "<strong>GreenScore Web</strong>",
+        "li1": "GreenScore Web",
         "li2": "Address: 2 Allée du Parc Montaury, 64600 Anglet, France",
         "li3": "Email:"
       },

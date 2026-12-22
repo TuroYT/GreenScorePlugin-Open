@@ -11,10 +11,9 @@
 
     export let data: PageData;
 
-    export let totalConsuUnit = 'gCO2eq';
-    // export let title: string = 'Mes données';
-    // export let description: string = 'Voici une analyse détaillée de vos données de navigation : ';
-    export let noDatas: boolean = false;
+    const totalConsuUnit = 'gCO2eq';
+
+    $: noDatas = data.totalConsumption === null;
 
     let selectedPeriod: 'daily' | 'weekly' | 'monthly' = 'monthly';
 

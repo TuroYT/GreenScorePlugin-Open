@@ -9,19 +9,15 @@
     import type { PageData } from './$types';
     import { t } from 'svelte-i18n';
     import { goto } from '$app/navigation';
+    import { resolve } from '$app/paths';
 
     export let data: PageData;
 
-    export let totalConsuUnit = 'gCO2eq';
-    export let noDatas: boolean = false;
+    const totalConsuUnit = 'gCO2eq';
 
     let selectedPeriod: 'daily' | 'weekly' | 'monthly' = 'monthly';
 
-    if (data.organisationData === null) {
-        noDatas = true;
-    } else {
-        noDatas = false;
-    }
+    $: noDatas = data.organisationData === null;
 
     $: description = $t('dashboard.my_organization.description') + (data.organisationData?.name || '');
     $: averageFootprint = data.organisationData?.averageDailyCarbonFootprint;
@@ -68,7 +64,8 @@
         let qs = new URLSearchParams();
         if (selectedOrgId) qs.set('org_id', selectedOrgId);
         if (selectedServiceId) qs.set('service_id', selectedServiceId);
-        goto(`?${qs.toString()}`);
+        // eslint-disable-next-line svelte/no-navigation-without-resolve -- la règle ne reconnaît pas resolve() suivi de paramètres
+        goto(`${resolve('/mon-organisation')}?${qs}`);
     }
 </script>
 
@@ -89,7 +86,7 @@
                 <div class="flex items-center gap-2">
                     <label for="org-select" class="font-medium text-sm">{$t('auth.register.org_name')}:</label>
                     <select id="org-select" class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none sm:text-sm" bind:value={selectedOrgId} on:change={() => { selectedServiceId = ''; handleFilterChange(); }}>
-                        {#each userOrgs as org}
+                        {#each userOrgs as org (org.id)}
                             <option value={org.id.toString()}>{org.nom}</option>
                         {/each}
                     </select>
@@ -100,7 +97,7 @@
                         <label for="service-select" class="font-medium text-sm">Service:</label>
                         <select id="service-select" class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none sm:text-sm" bind:value={selectedServiceId} on:change={handleFilterChange}>
                             <option value="">Tous les services</option>
-                            {#each services as svc}
+                            {#each services as svc (svc.id)}
                                 <option value={svc.id.toString()}>{svc.nom}</option>
                             {/each}
                         </select>
