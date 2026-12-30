@@ -12,9 +12,15 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    runs-on: pitlane
+    # Version fixée : un binaire compilé sur une version plus récente demande une glibc
+    # que le serveur AlwaysData peut ne pas avoir.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
 
       # --- PARTIE RUST ---
       - name: Build Rust (Release)
