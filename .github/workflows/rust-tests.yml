@@ -3,6 +3,9 @@ name: Tests Backend Rust
 on:
   pull_request:
     branches: ["main", "master"]
+  # Remplit le cache Cargo de main, que toutes les PR peuvent relire.
+  push:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -15,9 +18,7 @@ env:
 jobs:
   lint:
     name: Format et Clippy
-    # Pas de runner Pitlane pour les PR venant d'un fork.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: pitlane
+    runs-on: ubuntu-latest
 
     defaults:
       run:
@@ -40,9 +41,7 @@ jobs:
 
   test:
     name: Tests & Coverage
-    # Pas de runner Pitlane pour les PR venant d'un fork.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: pitlane
+    runs-on: ubuntu-latest
 
     services:
       mysql:
